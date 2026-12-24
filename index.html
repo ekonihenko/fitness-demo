@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Алина Волкова — персональный тренер</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Bebas+Neue&display=swap');
+
+  :root {
+    --bg: #0a0a0a;
+    --bg2: #111111;
+    --card: #161616;
+    --accent: #f97316;
+    --accent2: #fb923c;
+    --gold: #fbbf24;
+    --text: #f5f5f5;
+    --muted: #888;
+    --border: rgba(249,115,22,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ===== NAV ===== */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    padding: 20px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background 0.4s, padding 0.4s;
+  }
+
+  nav.scrolled {
+    background: rgba(10,10,10,0.95);
+    backdrop-filter: blur(16px);
+    padding: 14px 60px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 3px;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--accent); }
+
+  .nav-links { display: flex; gap: 36px; align-items: center; }
+
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--text); }
+
+  .nav-cta {
+    background: var(--accent) !important;
+    color: white !important;
+    padding: 10px 24px;
+    border-radius: 30px;
+    font-weight: 600 !important;
+  }
+
+  .nav-cta:hover { background: var(--accent2) !important; }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 120px 60px 60px;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 80% at 70% 50%, rgba(249,115,22,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 20% 80%, rgba(249,115,22,0.06) 0%, transparent 50%);
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(249,115,22,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(249,115,22,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 620px;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--border);
+    background: rgba(249,115,22,0.08);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 8px 20px;
+    border-radius: 30px;
+    margin-bottom: 32px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(64px, 9vw, 120px);
+    line-height: 0.95;
+    letter-spacing: 2px;
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+  }
+
+  .hero h1 .line-accent {
+    color: var(--accent);
+    display: block;
+  }
+
+  .hero-desc {
+    color: var(--muted);
+    font-size: 17px;
+    line-height: 1.7;
+    font-weight: 300;
+    margin-bottom: 44px;
+    max-width: 480px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s forwards;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s forwards;
+  }
+
+  .btn-fire {
+    background: linear-gradient(135deg, var(--accent), #ef4444);
+    color: white;
+    padding: 16px 36px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    box-shadow: 0 8px 32px rgba(249,115,22,0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: inline-block;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-fire::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+    transition: left 0.4s;
+  }
+
+  .btn-fire:hover::before { left: 100%; }
+
+  .btn-fire:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 48px rgba(249,115,22,0.5);
+  }
+
+  .btn-ghost {
+    border: 1px solid rgba(255,255,255,0.15);
+    color: var(--text);
+    padding: 16px 36px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: border-color 0.2s, background 0.2s;
+    display: inline-block;
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--accent);
+    background: rgba(249,115,22,0.08);
+  }
+
+  .hero-image {
+    position: absolute;
+    right: 0; top: 0; bottom: 0;
+    width: 50%;
+    z-index: 1;
+    opacity: 0;
+    animation: fadeIn 1.2s 0.3s forwards;
+  }
+
+  .hero-image-inner {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #1a1a1a 0%, #0f0f0f 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 200px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-image-inner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, var(--bg) 0%, transparent 30%);
+    z-index: 2;
+  }
+
+  .hero-image-inner::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 40%;
+    background: linear-gradient(transparent, var(--bg));
+    z-index: 2;
+  }
+
+  .hero-emoji {
+    font-size: 220px;
+    filter: grayscale(0.3);
+    animation: float 4s ease-in-out infinite;
+  }
+
+  .hero-stats-row {
+    display: flex;
+    gap: 40px;
+    margin-top: 56px;
+    padding-top: 40px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    opacity: 0;
+    animation: fadeUp 0.8s 1s forwards;
+    flex-wrap: wrap;
+  }
+
+  .hero-stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 44px;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .hero-stat-label {
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  /* ===== SECTIONS ===== */
+  section { padding: 100px 60px; }
+
+  .section-label {
+    color: var(--accent);
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(40px, 5vw, 64px);
+    letter-spacing: 2px;
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+
+  .section-sub {
+    color: var(--muted);
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.6;
+    max-width: 500px;
+  }
+
+  /* ===== ABOUT ===== */
+  .about { background: var(--bg2); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .about-photo {
+    aspect-ratio: 3/4;
+    background: var(--card);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 120px;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+
+  .about-photo::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), #ef4444);
+  }
+
+  .about-badge {
+    position: absolute;
+    bottom: 24px; right: 24px;
+    background: var(--accent);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 4px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 2px;
+  }
+
+  .about-text .section-title { margin-bottom: 24px; }
+
+  .about-text p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.8;
+    font-weight: 300;
+    margin-bottom: 16px;
+  }
+
+  .about-certs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 28px;
+  }
+
+  .cert-pill {
+    background: rgba(249,115,22,0.08);
+    border: 1px solid var(--border);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 16px;
+    border-radius: 4px;
+    letter-spacing: 1px;
+  }
+
+  /* ===== SERVICES ===== */
+  .services { background: var(--bg); }
+
+  .services-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 56px;
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .services-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  .service-card {
+    background: var(--card);
+    padding: 40px 36px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+    cursor: default;
+  }
+
+  .service-card:hover { background: #1e1e1e; }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s;
+  }
+
+  .service-card:hover::before { transform: scaleX(1); }
+
+  .service-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 64px;
+    color: rgba(249,115,22,0.1);
+    line-height: 1;
+    margin-bottom: 16px;
+    transition: color 0.3s;
+  }
+
+  .service-card:hover .service-num { color: rgba(249,115,22,0.2); }
+
+  .service-icon { font-size: 32px; margin-bottom: 16px; }
+
+  .service-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+  }
+
+  .service-desc {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+    font-weight: 300;
+    margin-bottom: 24px;
+  }
+
+  .service-price {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    color: var(--accent);
+    letter-spacing: 1px;
+  }
+
+  .service-price span {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+
+  /* ===== STATS ===== */
+  .stats-section {
+    background: linear-gradient(135deg, #0f0f0f, #1a0a00);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 80px 60px;
+  }
+
+  .stats-grid {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 72px;
+    color: var(--accent);
+    line-height: 1;
+    display: block;
+  }
+
+  .stat-label {
+    color: var(--muted);
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 8px;
+  }
+
+  /* ===== PROGRAM ===== */
+  .program { background: var(--bg2); }
+
+  .program-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .program-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: end;
+    margin-bottom: 56px;
+  }
+
+  .steps {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .step {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    background: var(--card);
+    padding: 28px 32px;
+    transition: background 0.3s;
+  }
+
+  .step:hover { background: #1e1e1e; }
+
+  .step-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    color: var(--accent);
+    line-height: 1;
+    min-width: 48px;
+  }
+
+  .step-title {
+    font-weight: 700;
+    font-size: 16px;
+    margin-bottom: 6px;
+  }
+
+  .step-desc {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  /* ===== REVIEWS ===== */
+  .reviews { background: var(--bg); }
+
+  .reviews-grid {
+    max-width: 1100px;
+    margin: 56px auto 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  .review-card {
+    background: var(--card);
+    padding: 36px 32px;
+    position: relative;
+  }
+
+  .review-quote {
+    font-size: 48px;
+    color: var(--accent);
+    font-family: 'Bebas Neue', sans-serif;
+    line-height: 1;
+    margin-bottom: 16px;
+    opacity: 0.4;
+  }
+
+  .review-text {
+    color: #ccc;
+    font-size: 15px;
+    line-height: 1.7;
+    font-weight: 300;
+    margin-bottom: 24px;
+  }
+
+  .review-stars {
+    color: var(--gold);
+    font-size: 14px;
+    margin-bottom: 16px;
+  }
+
+  .review-author {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .review-avatar {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), #ef4444);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .review-name {
+    font-weight: 600;
+    font-size: 14px;
+  }
+
+  .review-result {
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
+
+  /* ===== CTA ===== */
+  .cta-section {
+    background: linear-gradient(135deg, #0f0f0f 0%, #1a0800 50%, #0f0f0f 100%);
+    padding: 120px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(249,115,22,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .cta-section h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 7vw, 96px);
+    letter-spacing: 3px;
+    line-height: 1;
+    margin-bottom: 20px;
+    position: relative;
+  }
+
+  .cta-section h2 span { color: var(--accent); }
+
+  .cta-section p {
+    color: var(--muted);
+    font-size: 16px;
+    font-weight: 300;
+    margin-bottom: 48px;
+    position: relative;
+  }
+
+  .cta-form {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    position: relative;
+  }
+
+  .cta-input {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: var(--text);
+    padding: 16px 24px;
+    border-radius: 4px;
+    font-size: 15px;
+    font-family: 'Inter', sans-serif;
+    width: 280px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .cta-input:focus { border-color: var(--accent); }
+  .cta-input::placeholder { color: var(--muted); }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: #050505;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    padding: 40px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px;
+    letter-spacing: 3px;
+    color: var(--text);
+  }
+
+  .footer-logo span { color: var(--accent); }
+
+  .footer-links { display: flex; gap: 28px; }
+
+  .footer-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--text); }
+
+  .footer-copy {
+    color: rgba(255,255,255,0.2);
+    font-size: 12px;
+  }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+  }
+
+  @keyframes countUp {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .reveal-left {
+    opacity: 0;
+    transform: translateX(-40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal-left.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .reveal-right {
+    opacity: 0;
+    transform: translateX(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal-right.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    nav.scrolled { padding: 12px 24px; }
+    .nav-links { gap: 20px; }
+    section { padding: 70px 24px; }
+    .hero { padding: 100px 24px 60px; }
+    .hero-image { display: none; }
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .program-header { grid-template-columns: 1fr; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    .cta-section { padding: 80px 24px; }
+    footer { padding: 32px 24px; flex-direction: column; text-align: center; }
+    .footer-links { flex-wrap: wrap; justify-content: center; }
+    .services-header { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">ALINA<span>.</span></a>
+  <div class="nav-links">
+    <a href="#about">Обо мне</a>
+    <a href="#services">Программы</a>
+    <a href="#reviews">Отзывы</a>
+    <a href="#contact" class="nav-cta">Записаться</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">💪 Персональный тренер · Онлайн и офлайн</div>
+    <h1>
+      ТВОЁ ТЕЛО —
+      <span class="line-accent">ТВОИ ПРАВИЛА</span>
+    </h1>
+    <p class="hero-desc">Помогаю женщинам худеть, набирать форму и влюбляться в тренировки. Без изнурения, без срывов — только результат.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-fire">Начать сейчас</a>
+      <a href="#services" class="btn-ghost">Программы</a>
+    </div>
+    <div class="hero-stats-row">
+      <div>
+        <div class="hero-stat-num" data-count="200">0</div>
+        <div class="hero-stat-label">Клиентов</div>
+      </div>
+      <div>
+        <div class="hero-stat-num" data-count="6">0</div>
+        <div class="hero-stat-label">Лет опыта</div>
+      </div>
+      <div>
+        <div class="hero-stat-num" data-count="97">0</div>
+        <div class="hero-stat-label">% довольных</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-image">
+    <div class="hero-image-inner">
+      <span class="hero-emoji">🏋️‍♀️</span>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-grid">
+    <div class="about-photo reveal-left">
+      <span>🏃‍♀️</span>
+      <div class="about-badge">6 ЛЕТ ОПЫТА</div>
+    </div>
+    <div class="about-text reveal-right">
+      <div class="section-label">Обо мне</div>
+      <h2 class="section-title">АЛИНА ВОЛКОВА</h2>
+      <p>Привет! Я персональный тренер с 6-летним опытом работы. Специализируюсь на женском фитнесе — помогаю худеть, набирать мышечную массу и просто чувствовать себя сильной и уверенной.</p>
+      <p>Прошла путь от человека, который ненавидел спорт, до профессионального тренера. Знаю, как сложно начать — и знаю, как сделать так, чтобы тренировки стали удовольствием.</p>
+      <p>Работаю онлайн и офлайн. Составляю индивидуальные программы с учётом твоего уровня, целей и образа жизни.</p>
+      <div class="about-certs">
+        <span class="cert-pill">FPA Certified</span>
+        <span class="cert-pill">Нутрициология</span>
+        <span class="cert-pill">Функциональный тренинг</span>
+        <span class="cert-pill">Йога</span>
+        <span class="cert-pill">Реабилитация</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-section">
+  <div class="stats-grid">
+    <div class="reveal">
+      <span class="stat-num" data-count="200">0</span>
+      <div class="stat-label">Клиентов</div>
+    </div>
+    <div class="reveal">
+      <span class="stat-num" data-count="1500">0</span>
+      <div class="stat-label">Тренировок проведено</div>
+    </div>
+    <div class="reveal">
+      <span class="stat-num" data-count="6">0</span>
+      <div class="stat-label">Лет опыта</div>
+    </div>
+    <div class="reveal">
+      <span class="stat-num" data-count="97">0</span>
+      <div class="stat-label">% рекомендуют</div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-header">
+    <div>
+      <div class="section-label">Программы</div>
+      <h2 class="section-title">ЧТО Я<br>ПРЕДЛАГАЮ</h2>
+    </div>
+    <p class="section-sub">Каждая программа адаптируется под тебя лично. Никаких шаблонов — только индивидуальный подход.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-num">01</div>
+      <div class="service-icon">🔥</div>
+      <div class="service-name">Похудение</div>
+      <div class="service-desc">Программа для снижения веса без жёстких диет. Правильное питание + тренировки = стабильный результат.</div>
+      <div class="service-price">от 4 900 ₽ <span>/ месяц</span></div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">02</div>
+      <div class="service-icon">💪</div>
+      <div class="service-name">Набор формы</div>
+      <div class="service-desc">Прокачаем тело, добавим рельеф и мышечный тонус. Программа для тех, кто хочет выглядеть спортивно.</div>
+      <div class="service-price">от 4 900 ₽ <span>/ месяц</span></div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">03</div>
+      <div class="service-icon">🌟</div>
+      <div class="service-name">Онлайн VIP</div>
+      <div class="service-desc">Полное сопровождение: план питания, тренировки, ежедневная связь со мной и корректировка программы.</div>
+      <div class="service-price">от 9 900 ₽ <span>/ месяц</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAM -->
+<section class="program" id="program">
+  <div class="program-inner">
+    <div class="program-header">
+      <div class="reveal-left">
+        <div class="section-label">Как это работает</div>
+        <h2 class="section-title">ПУТЬ К<br>РЕЗУЛЬТАТУ</h2>
+      </div>
+      <p class="section-sub reveal-right">От первого сообщения до первого результата — я рядом на каждом шаге.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-num">01</div>
+        <div>
+          <div class="step-title">Бесплатная консультация</div>
+          <div class="step-desc">Обсуждаем твои цели, образ жизни и текущую форму. Никаких обязательств — просто разговор.</div>
+        </div>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">02</div>
+        <div>
+          <div class="step-title">Индивидуальная программа</div>
+          <div class="step-desc">Составляю план тренировок и питания специально под тебя. Учитываю всё: от расписания до любимых продуктов.</div>
+        </div>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">03</div>
+        <div>
+          <div class="step-title">Тренировки и поддержка</div>
+          <div class="step-desc">Начинаем работать. Я всегда на связи — отвечаю на вопросы, корректирую программу, мотивирую.</div>
+        </div>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">04</div>
+        <div>
+          <div class="step-title">Результат и закрепление</div>
+          <div class="step-desc">Фиксируем результат и выстраиваем привычки, которые останутся с тобой навсегда.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="section-label">Отзывы</div>
+    <h2 class="section-title">ЧТО ГОВОРЯТ<br>МОИ КЛИЕНТКИ</h2>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card reveal">
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">За 3 месяца минус 11 кг! Алина составила программу так, что я не чувствовала себя на диете. Тренировки стали любимой частью дня.</div>
+      <div class="review-author">
+        <div class="review-avatar">👩</div>
+        <div>
+          <div class="review-name">Мария К.</div>
+          <div class="review-result">−11 кг за 3 месяца</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">Работаем онлайн уже полгода. Никогда не думала, что смогу так полюбить спорт. Алина всегда на связи и реально болеет за результат.</div>
+      <div class="review-author">
+        <div class="review-avatar">👱‍♀️</div>
+        <div>
+          <div class="review-name">Анастасия Р.</div>
+          <div class="review-result">+8 кг мышц за 6 месяцев</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">После родов думала, что форму уже не вернуть. Алина доказала обратное — за 4 месяца я в лучшей форме, чем до беременности!</div>
+      <div class="review-author">
+        <div class="review-avatar">🤱</div>
+        <div>
+          <div class="review-name">Елена В.</div>
+          <div class="review-result">Восстановление после родов</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <h2>ГОТОВА<br><span>НАЧАТЬ?</span></h2>
+  <p>Оставь имя и номер — свяжусь в течение часа и проведу бесплатную консультацию</p>
+  <div class="cta-form">
+    <input type="text" class="cta-input" placeholder="Твоё имя">
+    <input type="tel" class="cta-input" placeholder="Номер телефона">
+    <a href="#" class="btn-fire" onclick="handleSubmit(event)">Записаться бесплатно</a>
+  </div>
+  <p id="form-msg" style="margin-top:20px;color:var(--accent);font-weight:600;display:none;">✅ Отлично! Свяжусь с тобой в течение часа 💪</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">ALINA<span>.</span></div>
+  <div class="footer-links">
+    <a href="#about">Обо мне</a>
+    <a href="#services">Программы</a>
+    <a href="#reviews">Отзывы</a>
+    <a href="#contact">Контакты</a>
+  </div>
+  <div class="footer-copy">Демо-сайт · Все персонажи вымышлены</div>
+</footer>
+
+<script>
+  // NAV scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Counter animation
+  function animateCount(el) {
+    const target = parseInt(el.dataset.count);
+    const duration = 1800;
+    const step = target / (duration / 16);
+    let current = 0;
+    const timer = setInterval(() => {
+      current += step;
+      if (current >= target) {
+        el.textContent = target + (el.dataset.count === '97' ? '%' : '+');
+        clearInterval(timer);
+      } else {
+        el.textContent = Math.floor(current) + (el.dataset.count === '97' ? '%' : '+');
+      }
+    }, 16);
+  }
+
+  const counters = document.querySelectorAll('[data-count]');
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && !entry.target.dataset.animated) {
+        entry.target.dataset.animated = true;
+        animateCount(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(el => counterObserver.observe(el));
+
+  // Form
+  function handleSubmit(e) {
+    e.preventDefault();
+    document.getElementById('form-msg').style.display = 'block';
+  }
+</script>
+
+</body>
+</html>
